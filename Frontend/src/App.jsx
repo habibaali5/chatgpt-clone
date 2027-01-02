@@ -6,7 +6,7 @@ import Sidebar from "./components/sidebar/Sidebar";
 import Chatinput from "./components/Chatinput/Chatinput";
 
 const API_BASE_URL =
-  "https://chatgptclone.be.habibaweb.com/api/chat/conversations";
+  "https://chatgpt-clone-3gnn.onrender.com/api/chat/conversations";
 const SESSIONS_URL = API_BASE_URL.replace(/\/conversations\/?$/, "/sessions");
 
 const SESSION_STORAGE_KEY = "chatgpt_clone_session_id";
