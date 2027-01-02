@@ -4,6 +4,15 @@ export function authMiddleware(req, res, next) {
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    const guestId = req.headers["x-user-id"]?.toString().trim();
+    const isValidGuestId =
+      guestId && guestId.length <= 128 && /^[a-zA-Z0-9_-]+$/.test(guestId);
+
+    if (isValidGuestId) {
+      req.user = { id: guestId, isGuest: true };
+      return next();
+    }
+
     return res.status(401).json({
       success: false,
       message: "Authentication required.",
